@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const bookingSchema = new mongoose.Schema({
@@ -33,12 +34,9 @@ const bookingSchema = new mongoose.Schema({
         type: String,
         enum: ["Confirmed", "Cancelled"],
         default: "Confirmed"
-    },
-
-    createdAt: {
-        type: Date,
-        default: Date.now
     }
+}, {
+    timestamps: true
 });
 
 module.exports = mongoose.model("Booking", bookingSchema);
